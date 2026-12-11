@@ -1,225 +1,596 @@
-/* DKB Partners Case Study Specific Styles */
+/* DKB Partners Case Study — visual layout */
 
-.case-study-header-image-wrapper {
-    position: relative;
-    width: 100%;
-    height: 500px;
-    overflow: hidden;
-    border-radius: 12px;
-    background-color: #f5f5f5;
+:root {
+  --dkb-bg: #070b0f;
+  --dkb-bg-alt: #0d141b;
+  --dkb-ink: #f4f1ea;
+  --dkb-muted: rgba(244, 241, 234, 0.72);
+  --dkb-faint: rgba(244, 241, 234, 0.45);
+  --dkb-line: rgba(244, 241, 234, 0.12);
+  --dkb-accent: #c32021;
+  --dkb-cream: #f6efe3;
+  --dkb-shell: 1120px;
+  --dkb-radius: 14px;
 }
 
-.case-study-header-image {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
+html {
+  scroll-behavior: smooth;
 }
 
-/* Grid Layouts */
-.case-study-overview-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 24px;
+body.body {
+  background: var(--dkb-bg);
+  color: var(--dkb-ink);
 }
 
-.case-study-challenge-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 24px;
+.dkb-shell {
+  width: min(100% - 2.5rem, var(--dkb-shell));
+  margin-inline: auto;
 }
 
-.case-study-process-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 24px;
+/* —— Hero —— */
+.dkb-hero {
+  position: relative;
+  min-height: min(88vh, 820px);
+  display: grid;
+  align-items: end;
+  overflow: hidden;
+  isolation: isolate;
 }
 
-.case-study-results-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 24px;
+.dkb-hero-media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
 }
 
-/* Showcase Section */
-.case-study-showcase-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 24px;
-    margin-top: 40px;
+.dkb-hero-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  transform: scale(1.02);
 }
 
-.showcase-image-wrapper {
-    position: relative;
-    width: 100%;
-    border-radius: 12px;
-    overflow: hidden;
-    background-color: #f5f5f5;
-    transition: transform 0.3s ease;
+.dkb-hero-scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(7, 11, 15, 0.35) 0%, rgba(7, 11, 15, 0.55) 45%, rgba(7, 11, 15, 0.96) 100%),
+    linear-gradient(90deg, rgba(7, 11, 15, 0.75) 0%, rgba(7, 11, 15, 0.2) 55%, transparent 100%);
 }
 
-.showcase-image-wrapper:hover {
-    transform: translateY(-8px);
+.dkb-hero-copy {
+  position: relative;
+  z-index: 1;
+  width: min(100% - 2.5rem, 640px);
+  margin: 0;
+  padding: 7rem 0 4.5rem;
+  margin-left: max(1.25rem, calc((100% - var(--dkb-shell)) / 2));
 }
 
-.showcase-image {
-    width: 100%;
-    height: auto;
-    display: block;
+.dkb-kicker {
+  font-family: "Montserrat", sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--dkb-faint);
+  margin: 0 0 1rem;
 }
 
-/* Spacing Utilities */
-.mb-24px {
-    margin-bottom: 24px;
+.dkb-hero-title {
+  font-family: "Montserrat", sans-serif;
+  font-size: clamp(2.75rem, 6vw, 4.5rem);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  color: #fff;
+  margin: 0 0 1rem;
 }
 
-.mb-16px {
-    margin-bottom: 16px;
+.dkb-hero-lede {
+  font-family: "Inter", sans-serif;
+  font-size: clamp(1.05rem, 2vw, 1.3rem);
+  line-height: 1.55;
+  color: var(--dkb-muted);
+  margin: 0 0 2rem;
+  max-width: 34rem;
 }
 
-.mb-2 {
-    margin-bottom: 8px;
+.dkb-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
 }
 
-/* Section Spacing */
-.section-case-study-header,
-.section-case-study-overview,
-.section-case-study-challenge,
-.section-case-study-process,
-.section-case-study-results,
-.section-case-study-lessons,
-.section-case-study-next,
-.section-case-study-showcase {
-    padding: 80px 0;
+.dkb-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Montserrat", sans-serif;
+  font-size: 0.8rem;
+  font-weight: 650;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-radius: 999px;
+  padding: 0.85rem 1.35rem;
+  transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease, color 0.25s ease;
 }
 
-/* Content Wrappers */
-.case-study-header-content,
-.case-study-overview-content,
-.case-study-challenge-content,
-.case-study-process-content,
-.case-study-results-content,
-.case-study-lessons-content {
-    margin-top: 40px;
+.dkb-btn:hover {
+  transform: translateY(-2px);
 }
 
-.case-study-header-content-left {
-    max-width: 600px;
-    margin-bottom: 40px;
+.dkb-btn-primary {
+  background: var(--dkb-accent);
+  color: #fff;
+  border: 1px solid transparent;
 }
 
-/* Typography */
-.heading-huge {
-    font-size: 48px;
-    line-height: 1.2;
-    margin-bottom: 24px;
+.dkb-btn-primary:hover {
+  background: #a91b1c;
+  color: #fff;
 }
 
-.heading-medium {
-    font-size: 36px;
-    line-height: 1.3;
-    margin-bottom: 16px;
+.dkb-btn-ghost {
+  background: transparent;
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.35);
 }
 
-.heading-small {
-    font-size: 24px;
-    line-height: 1.4;
+.dkb-btn-ghost:hover {
+  border-color: #fff;
+  color: #fff;
 }
 
-.paragraph-large {
-    font-size: 20px;
-    line-height: 1.6;
-    color: #666;
+/* —— Process bar —— */
+.dkb-process-bar {
+  position: sticky;
+  top: 72px;
+  z-index: 40;
+  background: rgba(7, 11, 15, 0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--dkb-line);
+  padding: 0.85rem 0;
 }
 
-.paragraph-default {
-    font-size: 16px;
-    line-height: 1.6;
-    color: #666;
+.dkb-process-bar .dkb-shell {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.65rem;
+  justify-content: center;
 }
 
-.paragraph-small {
-    font-size: 14px;
-    line-height: 1.6;
-    color: #666;
+.dkb-process-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: "Montserrat", sans-serif;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--dkb-muted);
+  border: 1px solid var(--dkb-line);
+  border-radius: 999px;
+  padding: 0.45rem 0.85rem;
+  transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
 }
 
-/* Next Case Study Link */
-.case-study-next-link {
-    display: block;
-    text-decoration: none;
-    padding: 40px;
-    background-color: #f5f5f5;
-    border-radius: 12px;
-    transition: background-color 0.3s ease;
+.dkb-process-link span {
+  font-family: "Inconsolata", monospace;
+  color: var(--dkb-faint);
 }
 
-.case-study-next-link:hover {
-    background-color: #e0e0e0;
+.dkb-process-link:hover {
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.05);
 }
 
-.case-study-next-text {
-    font-size: 14px;
-    color: #666;
-    margin-bottom: 8px;
+/* —— Sections —— */
+.dkb-section,
+.dkb-gallery-section {
+  scroll-margin-top: 140px;
 }
 
-/* Responsive Design */
-@media screen and (max-width: 991px) {
-    .case-study-overview-grid,
-    .case-study-challenge-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .case-study-process-grid,
-    .case-study-results-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .case-study-showcase-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .heading-huge {
-        font-size: 40px;
-    }
-
-    .heading-medium {
-        font-size: 32px;
-    }
+.dkb-section {
+  padding: clamp(4rem, 8vw, 6.5rem) 0;
+  background: var(--dkb-bg);
 }
 
-@media screen and (max-width: 767px) {
-    .case-study-overview-grid,
-    .case-study-challenge-grid,
-    .case-study-process-grid,
-    .case-study-results-grid {
-        grid-template-columns: 1fr;
-    }
+.dkb-section-alt {
+  background: var(--dkb-bg-alt);
+}
 
-    .case-study-header-image-wrapper {
-        height: 300px;
-    }
+.dkb-section-head {
+  text-align: center;
+  margin-bottom: 3rem;
+}
 
-    .section-case-study-header,
-    .section-case-study-overview,
-    .section-case-study-challenge,
-    .section-case-study-process,
-    .section-case-study-results,
-    .section-case-study-lessons,
-    .section-case-study-next,
-    .section-case-study-showcase {
-        padding: 40px 0;
-    }
+.dkb-step {
+  font-family: "Montserrat", sans-serif;
+  font-size: 0.78rem;
+  font-weight: 650;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--dkb-accent);
+  margin: 0 0 0.85rem;
+}
 
-    .heading-huge {
-        font-size: 32px;
-    }
+.dkb-h2 {
+  font-family: "Montserrat", sans-serif;
+  font-size: clamp(1.75rem, 3.5vw, 2.65rem);
+  font-weight: 750;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: #fff;
+  margin: 0 0 1rem;
+}
 
-    .heading-medium {
-        font-size: 28px;
-    }
+.dkb-h3 {
+  font-family: "Montserrat", sans-serif;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #fff;
+  margin: 0 0 0.85rem;
+}
 
-    .heading-small {
-        font-size: 20px;
-    }
-} 
+.dkb-body {
+  font-family: "Inter", sans-serif;
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: var(--dkb-muted);
+  margin: 0 0 1.1rem;
+}
+
+.dkb-body-narrow {
+  max-width: 40rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.dkb-split-copy .dkb-body:last-child,
+.dkb-outcome .dkb-body:last-of-type {
+  margin-bottom: 0;
+}
+
+/* —— Split overview —— */
+.dkb-split {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: clamp(2rem, 5vw, 3.5rem);
+  align-items: center;
+}
+
+.dkb-split-copy {
+  text-align: left;
+}
+
+.dkb-split-copy .dkb-h2 {
+  margin-bottom: 1.25rem;
+}
+
+/* —— Browser frame —— */
+.dkb-frame {
+  margin: 0;
+}
+
+.dkb-browser {
+  background: #1a1f24;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--dkb-radius);
+  overflow: hidden;
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.45),
+    0 0 0 1px rgba(255, 255, 255, 0.04);
+}
+
+.dkb-browser-bar {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  padding: 0.7rem 0.9rem;
+  background: #12161a;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.dkb-browser-bar span {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.dkb-browser-bar span:nth-child(1) { background: #ff5f57; }
+.dkb-browser-bar span:nth-child(2) { background: #febc2e; }
+.dkb-browser-bar span:nth-child(3) { background: #28c840; }
+
+.dkb-browser img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.dkb-frame figcaption,
+.dkb-gallery-item figcaption {
+  font-family: "Inter", sans-serif;
+  font-size: 0.85rem;
+  color: var(--dkb-faint);
+  margin-top: 0.85rem;
+  text-align: center;
+}
+
+.dkb-frame-tilt {
+  transform: perspective(1200px) rotateY(-4deg) rotateX(2deg);
+  transition: transform 0.45s ease;
+}
+
+.dkb-frame-tilt:hover {
+  transform: perspective(1200px) rotateY(0deg) rotateX(0deg);
+}
+
+/* —— Challenge —— */
+.dkb-challenge {
+  max-width: 900px;
+  text-align: center;
+}
+
+.dkb-challenge-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem 2rem;
+  margin-top: 1.75rem;
+  text-align: left;
+}
+
+/* —— Principles —— */
+.dkb-principle-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+}
+
+.dkb-principle {
+  border: 1px solid var(--dkb-line);
+  border-radius: var(--dkb-radius);
+  padding: 1.75rem 1.5rem;
+  background:
+    linear-gradient(160deg, rgba(195, 32, 33, 0.12), transparent 55%),
+    rgba(255, 255, 255, 0.03);
+  text-align: left;
+  transition: border-color 0.25s ease, transform 0.25s ease;
+}
+
+.dkb-principle:hover {
+  border-color: rgba(195, 32, 33, 0.45);
+  transform: translateY(-4px);
+}
+
+.dkb-principle-num {
+  display: block;
+  font-family: "Inconsolata", monospace;
+  font-size: 0.85rem;
+  color: var(--dkb-accent);
+  margin-bottom: 1rem;
+}
+
+.dkb-principle h3 {
+  font-family: "Montserrat", sans-serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #fff;
+  margin: 0 0 0.75rem;
+}
+
+.dkb-principle p {
+  font-family: "Inter", sans-serif;
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: var(--dkb-muted);
+  margin: 0;
+}
+
+/* —— Strategy cards —— */
+.dkb-card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.15rem;
+}
+
+.dkb-card {
+  text-align: left;
+  padding: 1.6rem 1.4rem;
+  border-radius: var(--dkb-radius);
+  border: 1px solid var(--dkb-line);
+  background: rgba(255, 255, 255, 0.03);
+  transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+
+.dkb-card:hover {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.22);
+  transform: translateY(-3px);
+}
+
+.dkb-card h3 {
+  font-family: "Montserrat", sans-serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #fff;
+  margin: 0 0 0.7rem;
+}
+
+.dkb-card p {
+  font-family: "Inter", sans-serif;
+  font-size: 0.92rem;
+  line-height: 1.65;
+  color: var(--dkb-muted);
+  margin: 0;
+}
+
+/* —— Solution feature rows —— */
+.dkb-feature-row {
+  display: grid;
+  grid-template-columns: 1.35fr 0.85fr;
+  gap: clamp(1.5rem, 4vw, 3rem);
+  align-items: center;
+  margin-top: 3.5rem;
+}
+
+.dkb-feature-row-reverse {
+  grid-template-columns: 0.85fr 1.35fr;
+}
+
+.dkb-feature-row-reverse .dkb-frame {
+  order: 2;
+}
+
+.dkb-feature-row-reverse .dkb-feature-copy {
+  order: 1;
+}
+
+.dkb-feature-copy {
+  text-align: left;
+}
+
+/* —— Gallery —— */
+.dkb-gallery-section {
+  padding: clamp(4rem, 8vw, 6rem) 0;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(195, 32, 33, 0.18), transparent 55%),
+    var(--dkb-bg);
+}
+
+.dkb-gallery {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  grid-template-rows: auto auto;
+  gap: 1.15rem;
+}
+
+.dkb-gallery-item {
+  margin: 0;
+  border-radius: var(--dkb-radius);
+  overflow: hidden;
+  border: 1px solid var(--dkb-line);
+  background: #111;
+  transition: transform 0.35s ease, border-color 0.35s ease;
+}
+
+.dkb-gallery-item:hover {
+  transform: translateY(-6px);
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+.dkb-gallery-wide {
+  grid-row: span 2;
+}
+
+.dkb-gallery-item img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  min-height: 220px;
+}
+
+.dkb-gallery-item figcaption {
+  padding: 0 0.75rem 0.85rem;
+  margin-top: 0.65rem;
+}
+
+/* —— Outcome —— */
+.dkb-outcome {
+  max-width: 760px;
+  text-align: center;
+}
+
+.tools-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 2.25rem;
+}
+
+.tools-label {
+  font-family: "Montserrat", sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--dkb-faint);
+  margin-right: 0.25rem;
+}
+
+.tool-chip {
+  font-family: "Inter", sans-serif;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  padding: 0.4rem 0.9rem;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+/* —— Responsive —— */
+@media (max-width: 960px) {
+  .dkb-split,
+  .dkb-feature-row,
+  .dkb-feature-row-reverse,
+  .dkb-principle-grid,
+  .dkb-card-grid,
+  .dkb-challenge-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dkb-feature-row-reverse .dkb-frame,
+  .dkb-feature-row-reverse .dkb-feature-copy {
+    order: unset;
+  }
+
+  .dkb-frame-tilt {
+    transform: none;
+  }
+
+  .dkb-gallery {
+    grid-template-columns: 1fr;
+  }
+
+  .dkb-gallery-wide {
+    grid-row: auto;
+  }
+
+  .dkb-hero-copy {
+    margin-left: auto;
+    margin-right: auto;
+    text-align: left;
+    padding-top: 6rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .dkb-shell {
+    width: min(100% - 1.5rem, var(--dkb-shell));
+  }
+
+  .dkb-process-link {
+    font-size: 0.65rem;
+    padding: 0.4rem 0.7rem;
+  }
+
+  .dkb-hero {
+    min-height: 72vh;
+  }
+
+  .dkb-gallery-item img {
+    min-height: 180px;
+  }
+}

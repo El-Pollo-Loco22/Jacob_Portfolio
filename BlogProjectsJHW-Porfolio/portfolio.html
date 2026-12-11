@@ -194,6 +194,43 @@
       text-shadow: 0 0 6px rgba(0, 255, 255, 0.6);
     }
 
+    #articles { --tab-color: #00ffff; }
+    #ux { --tab-color: #ff00ff; }
+    #video { --tab-color: #ffaa00; }
+    #mixed-media { --tab-color: #00ff88; }
+
+    .articles-more {
+      display: none;
+    }
+
+    .articles-more.is-open {
+      display: block;
+    }
+
+    .view-more-btn {
+      display: block;
+      width: 100%;
+      margin: 8px 0 24px;
+      padding: 14px 20px;
+      border: 1px solid color-mix(in srgb, var(--tab-color, #00ffff) 45%, transparent);
+      border-radius: 0;
+      background: color-mix(in srgb, var(--tab-color, #00ffff) 8%, transparent);
+      color: var(--tab-color, #00ffff);
+      font-family: inherit;
+      font-size: 14px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+    }
+
+    .view-more-btn:hover,
+    .view-more-btn:focus-visible {
+      background: color-mix(in srgb, var(--tab-color, #00ffff) 14%, transparent);
+      box-shadow: 0 0 18px color-mix(in srgb, var(--tab-color, #00ffff) 30%, transparent);
+      outline: none;
+    }
+
     /* Responsive adjustments */
     @media screen and (max-width: 1200px) {
       .main-column.header {
@@ -779,13 +816,13 @@
     </header>
     <div class="main-column content">
       <nav class="portfolio-tabs" aria-label="Portfolio categories">
-        <a href="#" data-tab="articles" class="nav-link w--current" aria-current="true">Web & AI</a>
-        <a href="#" data-tab="ux" class="nav-link">UX</a>
+        <a href="#" data-tab="articles" class="nav-link w--current" aria-current="true">AI Builds</a>
+        <a href="#" data-tab="ux" class="nav-link">Web & UX Design</a>
         <a href="#" data-tab="video" class="nav-link">Video</a>
         <a href="#" data-tab="mixed-media" class="nav-link">Mixed Media</a>
       </nav>
 
-      <!-- Web & AI Tab Content -->
+      <!-- AI Builds Tab Content -->
       <div id="articles" class="tab-content active">
         <a href="../webAndAI/restaurant-rex-whitepaper.html" class="article w-inline-block w-clearfix">
           <div class="image-wrapper"><img src="../images/Artboard 1.png" width="109"
@@ -804,23 +841,36 @@
           </section>
         </a>
 
-        <a href="#" class="article w-inline-block w-clearfix web-buster-protected"
-          data-protected-url="../webAndAI/web-buster-whitepaper.html">
-          <div class="image-wrapper">
-            <img src="../images/ChatGPT Image Jan 6, 2026, 12_19_57 PM.png" width="109"
-              alt="Web Buster Chrome Extension Thumbnail" class="thumbnail">
-            <div class="lock-icon">🔒</div>
-          </div>
+        <a href="../webAndAI/friendly-fire-whitepaper.html" class="article w-inline-block w-clearfix">
+          <div class="image-wrapper"><img src="../images/friendly-fire-thumbnail.png" width="148"
+              alt="Friendly Fire White Paper Thumbnail" class="thumbnail"></div>
           <section class="article-text-wrapper w-clearfix">
             <h2 class="arrow">❯</h2>
-            <h2 class="thumbnail-title">Web Buster: Retro Gaming Chrome Extension 🔒</h2>
-            <p>Transform any webpage into an interactive retro gaming experience. Chrome extension featuring 4 classic
-              arcade games with AI-powered game selection, group leaderboards, and authentic retro aesthetics.</p>
+            <h2 class="thumbnail-title">Friendly Fire: AI-Powered Product Feedback</h2>
+            <p>A full-stack feedback platform that classifies submissions with Gemini, maps them on a sentiment-coded
+              Affinity Map, and answers plain-English questions with project-scoped RAG.</p>
             <div class="article-info-wrapper">
-              <div class="article-info-text">2025</div>
-              <div class="article-info-text tag">Chrome Extension</div>
-              <div class="article-info-text tag">Retro Gaming</div>
-              <div class="article-info-text tag">AI Integration</div>
+              <div class="article-info-text">2026</div>
+              <div class="article-info-text tag">RAG</div>
+              <div class="article-info-text tag">Gemini</div>
+              <div class="article-info-text tag">Product Feedback</div>
+            </div>
+          </section>
+        </a>
+
+        <a href="../webAndAI/the-infinite-menu-whitepaper.html" class="article w-inline-block w-clearfix">
+          <div class="image-wrapper"><img src="../Infinite menue.png" width="109"
+              alt="The Infinite Menu White Paper Thumbnail" class="thumbnail"></div>
+          <section class="article-text-wrapper w-clearfix">
+            <h2 class="arrow">❯</h2>
+            <h2 class="thumbnail-title">The Infinite Menu: Kitchen Management Platform</h2>
+            <p>Comprehensive white paper exploring The Infinite Menu's integrated approach to kitchen management,
+              combining recipe discovery, meal planning, inventory tracking, and personal organization.</p>
+            <div class="article-info-wrapper">
+              <div class="article-info-text">2024</div>
+              <div class="article-info-text tag">White Paper</div>
+              <div class="article-info-text tag">Kitchen Tech</div>
+              <div class="article-info-text tag">Product Strategy</div>
             </div>
           </section>
         </a>
@@ -843,35 +893,23 @@
           </section>
         </a>
 
-        <a href="../webAndAI/the-infinite-menu-whitepaper.html" class="article w-inline-block w-clearfix">
-          <div class="image-wrapper"><img src="../webAndAI/icons/Artboard 1.webp" width="109"
-              alt="The Infinite Menu White Paper Thumbnail" class="thumbnail"></div>
+        <a href="#" class="article w-inline-block w-clearfix web-buster-protected"
+          data-protected-url="../webAndAI/web-buster-whitepaper.html">
+          <div class="image-wrapper">
+            <img src="../images/ChatGPT Image Jan 6, 2026, 12_19_57 PM.png" width="109"
+              alt="Web Buster Chrome Extension Thumbnail" class="thumbnail">
+            <div class="lock-icon">🔒</div>
+          </div>
           <section class="article-text-wrapper w-clearfix">
             <h2 class="arrow">❯</h2>
-            <h2 class="thumbnail-title">The Infinite Menu: Kitchen Management Platform</h2>
-            <p>Comprehensive white paper exploring The Infinite Menu's integrated approach to kitchen management,
-              combining recipe discovery, meal planning, inventory tracking, and personal organization.</p>
+            <h2 class="thumbnail-title">Web Buster: Retro Gaming Chrome Extension 🔒</h2>
+            <p>Transform any webpage into an interactive retro gaming experience. Chrome extension featuring 4 classic
+              arcade games with AI-powered game selection, group leaderboards, and authentic retro aesthetics.</p>
             <div class="article-info-wrapper">
-              <div class="article-info-text">2024</div>
-              <div class="article-info-text tag">White Paper</div>
-              <div class="article-info-text tag">Kitchen Tech</div>
-              <div class="article-info-text tag">Product Strategy</div>
-            </div>
-          </section>
-        </a>
-
-        <a href="../webAndAI/dkb-case-study.html" class="article w-inline-block w-clearfix">
-          <div class="image-wrapper"><img src="../images/DKB LOGO.png" width="109"
-              alt="DKB Website Case Study Thumbnail" class="thumbnail"></div>
-          <section class="article-text-wrapper w-clearfix">
-            <h2 class="arrow">❯</h2>
-            <h2 class="thumbnail-title">DKB Website: Digital Presence</h2>
-            <p>Explore the DKB Partners website redesign, focusing on professional investor relations and a modern
-              digital presence. See the UX and design strategies that drove the transformation.</p>
-            <div class="article-info-wrapper">
-              <div class="article-info-text">2023</div>
-              <div class="article-info-text tag">Web Design</div>
-              <div class="article-info-text tag">Case Study</div>
+              <div class="article-info-text">2025</div>
+              <div class="article-info-text tag">Chrome Extension</div>
+              <div class="article-info-text tag">Retro Gaming</div>
+              <div class="article-info-text tag">AI Integration</div>
             </div>
           </section>
         </a>
@@ -1070,8 +1108,25 @@
         </a>
       </div>
 
-      <!-- UX Tab Content -->
+      <!-- Web & UX Design Tab Content -->
       <div id="ux" class="tab-content">
+        <a href="../webAndAI/solenic-case-study.html" class="article w-inline-block w-clearfix">
+          <div class="image-wrapper"><img src="../images/solenic-logo-white.png" width="109"
+              alt="Solenic Medical logo" class="thumbnail"
+              style="object-fit: contain; background: #070707; padding: 6px;"></div>
+          <section class="article-text-wrapper w-clearfix">
+            <h2 class="arrow">❯</h2>
+            <h2 class="thumbnail-title">Solenic Medical: Technology Storytelling</h2>
+            <p>A design and development breakdown of a science-led medical technology website, from content strategy
+              and visual hierarchy to its modular front-end build.</p>
+            <div class="article-info-wrapper">
+              <div class="article-info-text">2026</div>
+              <div class="article-info-text tag">Web Design</div>
+              <div class="article-info-text tag">Development</div>
+              <div class="article-info-text tag">Case Study</div>
+            </div>
+          </section>
+        </a>
         <a href="../UX_Case_Study/Hadyn/index.html" class="article w-inline-block w-clearfix">
           <div class="image-wrapper"><img src="images/Big-p-500.png" width="109" alt="HYDN 1.0 Case Study Thumbnail"
               class="thumbnail"></div>
@@ -1099,6 +1154,21 @@
               <div class="article-info-text">January 15, 2024</div>
               <div class="article-info-text tag">Case Study</div>
               <div class="article-info-text tag">User Flow</div>
+            </div>
+          </section>
+        </a>
+        <a href="../webAndAI/dkb-case-study.html" class="article w-inline-block w-clearfix">
+          <div class="image-wrapper"><img src="../images/DKB LOGO.png" width="109"
+              alt="DKB Website Case Study Thumbnail" class="thumbnail"></div>
+          <section class="article-text-wrapper w-clearfix">
+            <h2 class="arrow">❯</h2>
+            <h2 class="thumbnail-title">DKB Website: Digital Presence</h2>
+            <p>Explore the DKB Partners website redesign, focusing on professional investor relations and a modern
+              digital presence. See the UX and design strategies that drove the transformation.</p>
+            <div class="article-info-wrapper">
+              <div class="article-info-text">2023</div>
+              <div class="article-info-text tag">Web Design</div>
+              <div class="article-info-text tag">Case Study</div>
             </div>
           </section>
         </a>
@@ -1198,6 +1268,42 @@
             }, 500);
           }
         }, 500);
+      });
+    });
+
+    // Show first 4 projects per tab; hide the rest behind View more
+    document.addEventListener('DOMContentLoaded', function () {
+      const VISIBLE_COUNT = 4;
+
+      document.querySelectorAll('.tab-content').forEach((tab, index) => {
+        const articles = Array.from(tab.querySelectorAll(':scope > .article'));
+        if (articles.length <= VISIBLE_COUNT) return;
+
+        const moreSection = document.createElement('div');
+        moreSection.className = 'articles-more';
+        moreSection.id = `${tab.id || 'tab'}-${index}-more`;
+        moreSection.hidden = true;
+
+        articles.slice(VISIBLE_COUNT).forEach((article) => {
+          moreSection.appendChild(article);
+        });
+
+        const viewMoreBtn = document.createElement('button');
+        viewMoreBtn.type = 'button';
+        viewMoreBtn.className = 'view-more-btn';
+        viewMoreBtn.textContent = 'View more';
+        viewMoreBtn.setAttribute('aria-expanded', 'false');
+        viewMoreBtn.setAttribute('aria-controls', moreSection.id);
+
+        tab.appendChild(moreSection);
+        tab.appendChild(viewMoreBtn);
+
+        viewMoreBtn.addEventListener('click', function () {
+          const isOpen = moreSection.classList.toggle('is-open');
+          moreSection.hidden = !isOpen;
+          viewMoreBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+          viewMoreBtn.textContent = isOpen ? 'View less' : 'View more';
+        });
       });
     });
 

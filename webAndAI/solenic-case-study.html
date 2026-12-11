@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A design and development breakdown of the Solenic Medical technology page by Jacob Williams.">
+  <title>Solenic Medical — Website Build Breakdown</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link href="../css/solenic-case-study.css" rel="stylesheet">
+  <link href="../images/favicon.gif" rel="icon" type="image/gif">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to case study</a>
+
+  <header class="site-header">
+    <a class="wordmark" href="../index.html" aria-label="Jacob Williams home">JW<span>°</span></a>
+    <nav aria-label="Case study navigation">
+      <a href="../BlogProjectsJHW-Porfolio/portfolio.html">Portfolio</a>
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="shell hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Website build breakdown · 2026</p>
+          <h1>Solenic<br>Medical</h1>
+          <p class="hero-lede">Turning a complex medical technology story into a clear, credible, and visually immersive digital experience.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="https://www.solenic.com/technology/" target="_blank" rel="noopener noreferrer">Visit live site ↗</a>
+            <a class="button" href="#breakdown">Explore the build</a>
+          </div>
+        </div>
+        <figure class="screen hero-screen">
+          <div class="browser-bar"><span></span><span></span><span></span></div>
+          <img src="../images/solenic-homepage-banner.png" alt="Solenic Medical homepage with the advanced infection care platform message" width="1024" height="682">
+        </figure>
+      </div>
+    </section>
+
+    <nav class="section-nav" aria-label="Case study sections">
+      <a href="#overview"><span>01</span> Overview</a>
+      <a href="#strategy"><span>02</span> Story</a>
+      <a href="#system"><span>03</span> System</a>
+      <a href="#build"><span>04</span> Build</a>
+      <a href="#review"><span>05</span> Review</a>
+    </nav>
+
+    <section id="overview" class="section">
+      <div class="shell split">
+        <div>
+          <p class="eyebrow">01 · Overview</p>
+          <h2>Science made understandable without being oversimplified.</h2>
+        </div>
+        <div class="prose">
+          <p>I designed and built the Solenic technology page to explain an unfamiliar treatment platform to several audiences at once: clinicians, investors, prospective partners, and patients.</p>
+          <p>The experience balances scientific authority with progressive disclosure. It establishes the clinical problem first, then introduces the mechanism, supporting evidence, and broader platform potential in a sequence that is easy to follow.</p>
+        </div>
+      </div>
+      <div class="shell facts" aria-label="Project facts">
+        <div><span>Role</span><strong>Design + development</strong></div>
+        <div><span>Focus</span><strong>Science communication</strong></div>
+        <div><span>Stack</span><strong>HTML, CSS, JavaScript</strong></div>
+        <div><span>Deliverable</span><strong>Responsive website</strong></div>
+      </div>
+    </section>
+
+    <section id="strategy" class="section section-dark">
+      <div class="shell">
+        <header class="section-heading">
+          <p class="eyebrow">02 · Content strategy</p>
+          <h2>A deliberate narrative, not a feature dump.</h2>
+          <p>The page follows the questions a new visitor is likely to ask, reducing cognitive load while keeping the science intact.</p>
+        </header>
+        <ol class="story-steps">
+          <li><span>01</span><div><h3>Define the barrier</h3><p>Explain biofilm and why conventional antibiotics struggle to reach bacteria on an implant.</p></div></li>
+          <li><span>02</span><div><h3>Show the current cost</h3><p>Visualize the long, invasive standard treatment pathway before introducing an alternative.</p></div></li>
+          <li><span>03</span><div><h3>Reveal the platform</h3><p>Break the mechanism into focused modules: energy delivery, disruption, localized heating, and implant fit.</p></div></li>
+          <li><span>04</span><div><h3>Build confidence</h3><p>Connect the mechanism to pre-clinical evidence, an explainer video, and potential applications.</p></div></li>
+        </ol>
+        <figure class="screen wide-screen">
+          <div class="browser-bar"><span></span><span></span><span></span></div>
+          <img src="../images/solenic-treatment-pathway.png" alt="Standard treatment pathway section with timeline and supporting statistics" loading="lazy" width="454" height="600">
+          <figcaption>The treatment timeline makes complexity visible before presenting the new approach.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="system" class="section">
+      <div class="shell">
+        <header class="section-heading">
+          <p class="eyebrow">03 · Visual system</p>
+          <h2>Clinical clarity with a technical edge.</h2>
+        </header>
+        <div class="principles">
+          <article>
+            <span class="principle-number">01</span>
+            <h3>Controlled contrast</h3>
+            <p>A near-black canvas makes medical imagery feel dimensional. Warm white text softens the contrast, while orange marks key evidence and actions.</p>
+          </article>
+          <article>
+            <span class="principle-number">02</span>
+            <h3>Two-speed typography</h3>
+            <p>Arimo carries readable scientific content. Space Mono labels create a precise technical rhythm and make sections easier to scan.</p>
+          </article>
+          <article>
+            <span class="principle-number">03</span>
+            <h3>Evidence-led imagery</h3>
+            <p>Implants, imaging, and biological forms do explanatory work. Red thermal highlights connect each application back to the treatment mechanism.</p>
+          </article>
+        </div>
+        <div class="palette" aria-label="Solenic website color palette">
+          <span style="--swatch:#090a08"><b>#090A08</b> Carbon</span>
+          <span style="--swatch:#101923"><b>#101923</b> Technical blue</span>
+          <span style="--swatch:#f2eee7"><b>#F2EEE7</b> Warm white</span>
+          <span style="--swatch:#e66a11"><b>#E66A11</b> Signal orange</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="build" class="section section-blue">
+      <div class="shell feature-grid">
+        <div class="feature-copy">
+          <p class="eyebrow">04 · Build architecture</p>
+          <h2>Small modules, clear responsibilities.</h2>
+          <p>The production page uses semantic HTML with a shared foundation and page-level assets. That keeps the brand consistent while allowing the science experience to have its own layout and motion language.</p>
+          <ul class="build-list">
+            <li><strong>Shared CSS</strong><span>Design tokens and base components establish spacing, type, color, and common behavior.</span></li>
+            <li><strong>Page CSS</strong><span>The technology stylesheet owns its timeline, platform modules, gallery, and responsive states.</span></li>
+            <li><strong>Vanilla JS</strong><span>Focused modules handle navigation, media playback, visual marks, and page interactions without a framework.</span></li>
+            <li><strong>Semantic structure</strong><span>One H1, descriptive section headings, real buttons, landmark navigation, and useful image alternatives support accessibility.</span></li>
+          </ul>
+        </div>
+        <figure class="screen application-screen">
+          <div class="browser-bar"><span></span><span></span><span></span></div>
+          <img src="../images/solenic-implant-types.png" alt="Solenic platform technology shown on a knee implant" loading="lazy" width="454" height="700">
+          <figcaption>A repeatable card system extends the story across implant categories.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="review" class="section">
+      <div class="shell">
+        <header class="section-heading">
+          <p class="eyebrow">05 · Design review</p>
+          <h2>What works—and what I would refine next.</h2>
+        </header>
+        <div class="review-grid">
+          <article class="review-card">
+            <p class="review-label">Strong</p>
+            <h3>The story earns the solution</h3>
+            <p>The page does not lead with product claims. It first teaches visitors why the status quo is difficult, making the platform reveal more meaningful and credible.</p>
+          </article>
+          <article class="review-card">
+            <p class="review-label">Strong</p>
+            <h3>Visual language supports meaning</h3>
+            <p>Dark biological imagery, warm technical labels, and controlled thermal accents create a cohesive identity while reinforcing the mechanism.</p>
+          </article>
+          <article class="review-card review-opportunity">
+            <p class="review-label">Next</p>
+            <h3>Tighten small-screen overflow</h3>
+            <p>Some dense timeline and headline content can clip at narrow widths. A single-column mobile timeline and more aggressive type scaling would improve readability.</p>
+          </article>
+          <article class="review-card review-opportunity">
+            <p class="review-label">Next</p>
+            <h3>Make evidence easier to verify</h3>
+            <p>Inline citations or expandable references near key statistics would reduce the distance between a claim and its source, especially for clinical visitors.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing">
+      <div class="shell">
+        <p class="eyebrow">Live project</p>
+        <h2>See the complete experience in context.</h2>
+        <a class="button button-primary" href="https://www.solenic.com/technology/" target="_blank" rel="noopener noreferrer">Open Solenic.com ↗</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <a href="../BlogProjectsJHW-Porfolio/portfolio.html">← Back to portfolio</a>
+    <span>Designed &amp; built by Jacob Williams</span>
+  </footer>
+</body>
+</html>

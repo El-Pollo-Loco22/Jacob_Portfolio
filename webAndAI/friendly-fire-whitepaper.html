@@ -1,0 +1,1270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Friendly Fire — White Paper</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Outfit:wght@300;400;500;600;700;800&display=swap');
+
+  :root {
+    --ff-cream: #F2EEE8;
+    --ff-dark: #12141A;
+    --ff-ember: #FF6B35;
+    --ff-ember-dim: #FF8F61;
+    --ff-amber: #FFB347;
+    --ff-mint: #2A9D8F;
+    --ff-red: #E85D4C;
+    --ff-grey: #1A1D26;
+    --ff-grey-card: #161920;
+    --glow-ember: 0 0 30px rgba(255, 107, 53, 0.25);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--ff-dark);
+    color: var(--ff-cream);
+    font-family: 'Outfit', sans-serif;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  .return-portfolio {
+    position: fixed;
+    top: 18px;
+    left: 18px;
+    z-index: 1500;
+    padding: 10px 16px;
+    border-radius: 999px;
+    border: 1px solid rgba(242,238,232,0.2);
+    background: rgba(18, 20, 26, 0.85);
+    color: var(--ff-cream);
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    text-decoration: none;
+    animation: flashGlow 1.8s ease-in-out infinite;
+  }
+
+  .return-portfolio:hover {
+    text-decoration: none;
+    border-color: rgba(255,107,53,0.6);
+    box-shadow: var(--glow-ember);
+  }
+
+  @keyframes flashGlow {
+    0%, 100% { opacity: 0.6; box-shadow: 0 0 0 rgba(255, 107, 53, 0); }
+    50% { opacity: 1; box-shadow: 0 0 18px rgba(255, 107, 53, 0.35); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .return-portfolio { animation: none; }
+  }
+
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.025) 2px, rgba(0,0,0,0.025) 4px);
+    z-index: 1000;
+  }
+
+  .container { max-width: 860px; margin: 0 auto; padding: 0 24px; }
+  section { padding: 80px 0; }
+  section + section { border-top: 1px solid rgba(242,238,232,0.06); }
+
+  h1, h2, h3, h4 { font-family: 'Space Mono', monospace; font-weight: 700; letter-spacing: -0.5px; }
+
+  .section-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--ff-ember);
+    margin-bottom: 12px;
+    display: block;
+  }
+
+  h2 {
+    font-size: clamp(22px, 3.5vw, 32px);
+    margin-bottom: 20px;
+    color: var(--ff-cream);
+  }
+
+  h2 .accent { color: var(--ff-ember); text-shadow: var(--glow-ember); }
+
+  .section-intro {
+    font-size: 16px;
+    color: rgba(242,238,232,0.55);
+    font-weight: 300;
+    max-width: 620px;
+    margin-bottom: 40px;
+  }
+
+  p { font-size: 15px; color: rgba(242,238,232,0.7); font-weight: 300; }
+  p + p { margin-top: 14px; }
+  strong { font-weight: 600; color: var(--ff-cream); }
+
+  a { color: var(--ff-ember); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  .hero {
+    padding: 120px 0 100px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(255,107,53,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero .section-tag { margin-bottom: 20px; }
+
+  .hero h1 {
+    font-size: clamp(36px, 6vw, 60px);
+    line-height: 1.1;
+    margin-bottom: 20px;
+  }
+
+  .hero h1 .ember { color: var(--ff-ember); text-shadow: var(--glow-ember); }
+
+  .hero .lead {
+    font-size: 18px;
+    color: rgba(242,238,232,0.5);
+    font-weight: 300;
+    max-width: 600px;
+    margin: 0 auto 28px;
+  }
+
+  .tag-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 36px;
+  }
+
+  .tag-pill {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.5px;
+    padding: 6px 12px;
+    border-radius: 6px;
+    border: 1px solid rgba(242,238,232,0.12);
+    background: rgba(255,107,53,0.06);
+    color: rgba(242,238,232,0.65);
+  }
+
+  .cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+  }
+
+  .cta-btn {
+    display: inline-block;
+    font-family: 'Space Mono', monospace;
+    font-size: 13px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 14px 36px;
+    border: 2px solid var(--ff-ember);
+    color: var(--ff-ember);
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    background: transparent;
+    cursor: pointer;
+    text-decoration: none;
+  }
+
+  .cta-btn:hover {
+    background: var(--ff-ember);
+    color: var(--ff-dark);
+    box-shadow: var(--glow-ember);
+    text-decoration: none;
+  }
+
+  .cta-btn.ghost {
+    border-color: rgba(242,238,232,0.25);
+    color: rgba(242,238,232,0.7);
+  }
+
+  .cta-btn.ghost:hover {
+    background: rgba(242,238,232,0.08);
+    color: var(--ff-cream);
+    box-shadow: none;
+  }
+
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+  }
+
+  .card {
+    background: var(--ff-grey-card);
+    border: 1px solid rgba(242,238,232,0.06);
+    border-radius: 14px;
+    padding: 28px 24px;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .card:hover { border-color: rgba(255,107,53,0.2); }
+
+  .card .icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    margin-bottom: 16px;
+    font-family: 'Space Mono', monospace;
+    font-weight: 700;
+  }
+
+  .card .icon.ember { background: rgba(255,107,53,0.12); color: var(--ff-ember); }
+  .card .icon.amber { background: rgba(255,179,71,0.12); color: var(--ff-amber); }
+  .card .icon.mint { background: rgba(42,157,143,0.12); color: var(--ff-mint); }
+  .card .icon.red { background: rgba(232,93,76,0.12); color: var(--ff-red); }
+
+  .card h4 {
+    font-size: 14px;
+    margin-bottom: 10px;
+    color: var(--ff-cream);
+  }
+
+  .card p {
+    font-size: 13px;
+    color: rgba(242,238,232,0.5);
+  }
+
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+
+  @media (max-width: 700px) {
+    .two-col { grid-template-columns: 1fr; }
+  }
+
+  .problems, .solutions {
+    background: var(--ff-grey-card);
+    border: 1px solid rgba(242,238,232,0.06);
+    border-radius: 14px;
+    padding: 28px 24px;
+  }
+
+  .problems h3, .solutions h3 {
+    font-size: 14px;
+    margin-bottom: 18px;
+  }
+
+  .problems h3 { color: var(--ff-red); }
+  .solutions h3 { color: var(--ff-mint); }
+
+  .problems ul, .solutions ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .problems li, .solutions li {
+    font-size: 13px;
+    color: rgba(242,238,232,0.55);
+    font-weight: 300;
+    padding-left: 16px;
+    position: relative;
+  }
+
+  .problems li::before, .solutions li::before {
+    content: '·';
+    position: absolute;
+    left: 2px;
+    font-weight: 700;
+    color: rgba(242,238,232,0.25);
+  }
+
+  .solution-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 8px;
+  }
+
+  .solution-step {
+    display: grid;
+    grid-template-columns: 48px 1fr;
+    gap: 16px;
+    align-items: start;
+    padding: 20px 22px;
+    background: var(--ff-grey-card);
+    border: 1px solid rgba(242,238,232,0.06);
+    border-radius: 12px;
+  }
+
+  .solution-step .num {
+    font-family: 'Space Mono', monospace;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--ff-ember);
+    padding-top: 2px;
+  }
+
+  .solution-step h4 {
+    font-size: 14px;
+    margin-bottom: 6px;
+  }
+
+  .solution-step p {
+    font-size: 13px;
+    color: rgba(242,238,232,0.5);
+  }
+
+  .feature-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 18px;
+  }
+
+  .feature-list li {
+    font-size: 14px;
+    color: rgba(242,238,232,0.55);
+    font-weight: 300;
+    padding-left: 18px;
+    position: relative;
+  }
+
+  .feature-list li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--ff-ember);
+    font-size: 12px;
+  }
+
+  .spotlight {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+    align-items: center;
+  }
+
+  .spotlight.reverse { direction: rtl; }
+  .spotlight.reverse > * { direction: ltr; }
+
+  @media (max-width: 700px) {
+    .spotlight, .spotlight.reverse {
+      grid-template-columns: 1fr;
+      direction: ltr;
+    }
+  }
+
+  .spotlight-text h3 {
+    font-size: 18px;
+    margin-bottom: 12px;
+  }
+
+  .spotlight-text h3 .accent-a { color: var(--ff-ember); }
+  .spotlight-text h3 .accent-c { color: var(--ff-amber); }
+
+  .screenshot-frame {
+    background: var(--ff-grey-card);
+    border: 1px solid rgba(242,238,232,0.08);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 0 25px rgba(255, 107, 53, 0.08);
+  }
+
+  .screenshot-frame img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+  }
+
+  .screenshot-caption {
+    padding: 14px 16px;
+    border-top: 1px solid rgba(242,238,232,0.06);
+    font-size: 12px;
+    color: rgba(242,238,232,0.55);
+  }
+
+  .photo-placeholder {
+    aspect-ratio: 16 / 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 28px 24px;
+    text-align: center;
+    background:
+      linear-gradient(135deg, rgba(255,107,53,0.08), rgba(42,157,143,0.05)),
+      repeating-linear-gradient(
+        -45deg,
+        transparent,
+        transparent 8px,
+        rgba(242,238,232,0.02) 8px,
+        rgba(242,238,232,0.02) 16px
+      );
+    border-bottom: 1px solid rgba(242,238,232,0.06);
+  }
+
+  .photo-placeholder .ph-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--ff-ember);
+  }
+
+  .photo-placeholder .ph-title {
+    font-family: 'Space Mono', monospace;
+    font-size: 14px;
+    color: var(--ff-cream);
+    font-weight: 700;
+  }
+
+  .photo-placeholder .ph-hint {
+    font-size: 12px;
+    color: rgba(242,238,232,0.45);
+    max-width: 280px;
+    line-height: 1.5;
+  }
+
+  .image-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 18px;
+    margin-top: 28px;
+  }
+
+  .image-tile {
+    background: var(--ff-grey-card);
+    border-radius: 14px;
+    border: 1px solid rgba(242,238,232,0.06);
+    overflow: hidden;
+  }
+
+  .image-tile .label {
+    padding: 12px 14px;
+    font-size: 12px;
+    color: rgba(242,238,232,0.6);
+  }
+
+  .flow-rail {
+    display: grid;
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+
+  .flow-node {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 14px;
+    align-items: start;
+    padding: 18px 20px;
+    background: var(--ff-grey-card);
+    border-radius: 12px;
+    border: 1px solid rgba(242,238,232,0.06);
+  }
+
+  .flow-node .arrow {
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    color: var(--ff-ember);
+    padding-top: 3px;
+  }
+
+  .flow-node p {
+    font-size: 14px;
+    color: rgba(242,238,232,0.6);
+  }
+
+  .tech-bar {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 16px;
+  }
+
+  .tech-item {
+    padding: 22px 18px;
+    background: var(--ff-grey-card);
+    border: 1px solid rgba(242,238,232,0.06);
+    border-radius: 12px;
+  }
+
+  .tech-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--ff-ember);
+    display: block;
+    margin-bottom: 8px;
+  }
+
+  .tech-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ff-cream);
+    margin-bottom: 6px;
+  }
+
+  .tech-desc {
+    font-size: 12px;
+    color: rgba(242,238,232,0.45);
+    font-weight: 300;
+  }
+
+  .arch-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 24px;
+    font-size: 13px;
+  }
+
+  .arch-table th,
+  .arch-table td {
+    padding: 12px 16px;
+    text-align: left;
+    border-bottom: 1px solid rgba(242,238,232,0.06);
+  }
+
+  .arch-table th {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--ff-ember-dim);
+    font-weight: 600;
+  }
+
+  .arch-table td {
+    color: rgba(242,238,232,0.5);
+    font-weight: 300;
+  }
+
+  .arch-table td:first-child {
+    color: var(--ff-cream);
+    font-weight: 500;
+  }
+
+  .roadmap-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+
+  @media (max-width: 700px) {
+    .roadmap-grid { grid-template-columns: 1fr; }
+  }
+
+  .roadmap-card {
+    padding: 28px 24px;
+    background: var(--ff-grey-card);
+    border-radius: 14px;
+    border: 1px solid rgba(242,238,232,0.06);
+  }
+
+  .roadmap-card h4 {
+    font-size: 14px;
+    margin-bottom: 4px;
+    color: var(--ff-cream);
+  }
+
+  .roadmap-card .timeline {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 4px;
+  }
+
+  .roadmap-card .timeline.planned { background: rgba(255,179,71,0.1); color: var(--ff-amber); }
+
+  .roadmap-card ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .roadmap-card li {
+    font-size: 13px;
+    color: rgba(242,238,232,0.5);
+    font-weight: 300;
+    padding-left: 16px;
+    position: relative;
+  }
+
+  .roadmap-card li::before {
+    content: '·';
+    position: absolute;
+    left: 2px;
+    font-weight: 700;
+    color: rgba(242,238,232,0.2);
+  }
+
+  .role-box {
+    margin-top: 8px;
+    padding: 24px 26px;
+    background: rgba(255,107,53,0.05);
+    border: 1px solid rgba(255,107,53,0.15);
+    border-radius: 14px;
+  }
+
+  .role-box p {
+    font-size: 15px;
+    color: rgba(242,238,232,0.7);
+  }
+
+  .check-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 14px;
+    margin-top: 32px;
+  }
+
+  .check-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 18px;
+    background: var(--ff-grey-card);
+    border-radius: 10px;
+    border: 1px solid rgba(242,238,232,0.06);
+    font-size: 13px;
+    font-weight: 500;
+    color: rgba(242,238,232,0.7);
+  }
+
+  .check-item .check-icon {
+    color: var(--ff-ember);
+    font-family: 'Space Mono', monospace;
+    font-weight: 700;
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+
+  footer {
+    padding: 40px 0;
+    text-align: center;
+    border-top: 1px solid rgba(242,238,232,0.06);
+  }
+
+  footer p {
+    font-size: 12px;
+    color: rgba(242,238,232,0.2);
+  }
+</style>
+</head>
+<body>
+<a class="return-portfolio" href="../BlogProjectsJHW-Porfolio/portfolio.html">Return to Portfolio</a>
+
+<!-- ═════════════════ HERO ═════════════════ -->
+<section class="hero">
+  <div class="container">
+    <span class="section-tag">AI-Powered Product Feedback</span>
+    <h1>Friendly <span class="ember">Fire</span></h1>
+    <p class="lead">A full-stack feedback tool that collects user feedback, uses AI to sort it by category and score its sentiment, shows it on a visual Affinity Map board, and lets admins ask plain-English questions about it.</p>
+    <div class="tag-row">
+      <span class="tag-pill">Next.js</span>
+      <span class="tag-pill">React</span>
+      <span class="tag-pill">TypeScript</span>
+      <span class="tag-pill">Google Gemini</span>
+      <span class="tag-pill">Pinecone</span>
+      <span class="tag-pill">RAG</span>
+      <span class="tag-pill">Prisma</span>
+      <span class="tag-pill">Turso</span>
+      <span class="tag-pill">Netlify</span>
+    </div>
+    <div class="cta-row">
+      <a href="#" class="cta-btn" aria-label="Live demo link — add URL">Live Demo</a>
+      <a href="#" class="cta-btn ghost" aria-label="GitHub link — add URL">GitHub</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════════════ OVERVIEW ═════════════════ -->
+<section>
+  <div class="container">
+    <span class="section-tag">Overview</span>
+    <h2>From messy feedback to <span class="accent">action</span></h2>
+    <p class="section-intro">Friendly Fire turns unstructured product feedback into a triage-ready Affinity Map — with AI categorization, sentiment scoring, and a grounded Q&amp;A assistant built on RAG.</p>
+
+    <div class="card-grid">
+      <div class="card">
+        <div class="icon ember">01</div>
+        <h4>Collect</h4>
+        <p>Users submit feedback through a simple public form — no sorting required on their end.</p>
+      </div>
+      <div class="card">
+        <div class="icon amber">02</div>
+        <h4>Classify</h4>
+        <p>Google Gemini tags each entry with a category, a sentiment score from 1–5, and a short headline.</p>
+      </div>
+      <div class="card">
+        <div class="icon mint">03</div>
+        <h4>Organize</h4>
+        <p>Admins see feedback on an Affinity Map — sticky notes grouped by category and color-coded by sentiment.</p>
+      </div>
+      <div class="card">
+        <div class="icon red">04</div>
+        <h4>Act &amp; Ask</h4>
+        <p>Mark items Addressed or Declined, then ask plain-English questions answered only from real feedback.</p>
+      </div>
+    </div>
+
+    <!-- PHOTO: Hero product shot -->
+    <div class="image-grid">
+      <div class="image-tile" style="grid-column: 1 / -1;">
+        <div class="screenshot-frame">
+          <div class="photo-placeholder">
+            <span class="ph-label">Photo needed</span>
+            <span class="ph-title">Affinity Map dashboard (hero shot)</span>
+            <span class="ph-hint">Full-bleed screenshot of the admin Affinity Map with sticky notes clustered by category. Best as a wide desktop capture showing red / white / green sentiment colors at a glance.</span>
+          </div>
+          <div class="screenshot-caption">Suggested file: <code>ProductPhotos/friendly-fire/affinity-map-hero.png</code></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════════════ PROBLEM & SOLUTION ═════════════════ -->
+<section>
+  <div class="container">
+    <span class="section-tag">Problem &amp; Solution</span>
+    <h2>Why feedback gets <span class="accent">lost</span></h2>
+    <p class="section-intro">Product teams get feedback in messy, unstructured form. Sorting it by hand is slow, and important patterns disappear before anyone can act.</p>
+
+    <div class="two-col">
+      <div class="problems">
+        <h3>The Problem</h3>
+        <ul>
+          <li><strong>Mixed signals</strong> — Bug reports, feature ideas, complaints, and praise arrive in one undifferentiated pile</li>
+          <li><strong>Manual triage is slow</strong> — Sorting by hand costs hours and still misses patterns</li>
+          <li><strong>Hard to answer questions</strong> — “What are people saying about performance?” means scrolling dozens of entries</li>
+          <li><strong>No shared visual</strong> — Tables hide mood and clustering that product teams already understand from affinity mapping</li>
+        </ul>
+      </div>
+      <div class="solutions">
+        <h3>Friendly Fire's Answer</h3>
+        <ul>
+          <li><strong>AI at submission</strong> — Category, sentiment, and headline applied the moment feedback arrives</li>
+          <li><strong>Visual Affinity Map</strong> — Sticky-note board grouped by category, color-coded by sentiment</li>
+          <li><strong>Grounded Q&amp;A</strong> — Ask in plain English; answers come only from that project's feedback</li>
+          <li><strong>Triage workflow</strong> — Pending → Addressed / Declined with resolution notes</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="solution-steps" style="margin-top: 28px;">
+      <div class="solution-step">
+        <span class="num">1</span>
+        <div>
+          <h4>Collect</h4>
+          <p>Users submit feedback through a simple public form.</p>
+        </div>
+      </div>
+      <div class="solution-step">
+        <span class="num">2</span>
+        <div>
+          <h4>Classify</h4>
+          <p>Gemini returns structured JSON: category, sentiment (1–5), and a short headline.</p>
+        </div>
+      </div>
+      <div class="solution-step">
+        <span class="num">3</span>
+        <div>
+          <h4>Organize</h4>
+          <p>Admins see the feedback on an Affinity Map, grouped by category and color-coded by sentiment.</p>
+        </div>
+      </div>
+      <div class="solution-step">
+        <span class="num">4</span>
+        <div>
+          <h4>Act</h4>
+          <p>Open any note to mark it Addressed or Declined and add a resolution note.</p>
+        </div>
+      </div>
+      <div class="solution-step">
+        <span class="num">5</span>
+        <div>
+          <h4>Ask</h4>
+          <p>A built-in assistant answers questions about a project's feedback using only what users actually said.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════════════ KEY FEATURES ═════════════════ -->
+<section>
+  <div class="container">
+    <span class="section-tag">Key Features</span>
+    <h2>What ships in the <span class="accent">product</span></h2>
+    <p class="section-intro">Everything from AI tagging at intake to protected multi-project admin workflows.</p>
+
+    <div class="card-grid">
+      <div class="card">
+        <div class="icon ember">🏷</div>
+        <h4>AI categorization</h4>
+        <p>Every entry is tagged as UI/UX, Bug, New Feature, Content/Typo, Performance, General Praise, or Other.</p>
+      </div>
+      <div class="card">
+        <div class="icon red">🗺</div>
+        <h4>Sentiment Affinity Map</h4>
+        <p>Sticky notes are red for negative, green for positive, and white for neutral — problem areas stand out immediately.</p>
+      </div>
+      <div class="card">
+        <div class="icon amber">📋</div>
+        <h4>Triage workflow</h4>
+        <p>A side drawer shows full feedback and lets admins set Pending, Addressed, or Declined with a resolution note.</p>
+      </div>
+      <div class="card">
+        <div class="icon mint">💬</div>
+        <h4>Natural-language Q&amp;A</h4>
+        <p>Ask “What are the top complaints?” and get answers grounded only in that project's feedback.</p>
+      </div>
+      <div class="card">
+        <div class="icon ember">📁</div>
+        <h4>Multi-project support</h4>
+        <p>Create, switch between, and delete projects. Each project's data and AI answers stay separate.</p>
+      </div>
+      <div class="card">
+        <div class="icon amber">🔒</div>
+        <h4>Protected admin area</h4>
+        <p>Dashboard and admin APIs require login, using secure session cookies and Next.js middleware.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════════════ AFFINITY MAP SPOTLIGHT ═════════════════ -->
+<section>
+  <div class="container">
+    <span class="section-tag">Feature Spotlight</span>
+    <h2>Affinity <span class="accent">Map</span></h2>
+
+    <div class="spotlight">
+      <div class="spotlight-text">
+        <h3>Sticky notes, not a <span class="accent-a">spreadsheet</span></h3>
+        <p>I borrowed the sticky-note affinity mapping method from UX research so triage feels visual and familiar to product teams. Sentiment is color — you can read the mood of a category before reading a single note.</p>
+        <ul class="feature-list">
+          <li>Notes grouped by AI-assigned category</li>
+          <li>Red / white / green for negative, neutral, positive</li>
+          <li>Scan problem clusters without opening every item</li>
+          <li>Board stays visible while you dig into details</li>
+        </ul>
+      </div>
+      <div class="screenshot-frame">
+        <div class="photo-placeholder">
+          <span class="ph-label">Photo needed</span>
+          <span class="ph-title">Affinity Map board</span>
+          <span class="ph-hint">Desktop screenshot of the sticky-note board with at least 2–3 categories filled. Emphasize color-coded sentiment so the “mood at a glance” idea is obvious.</span>
+        </div>
+        <div class="screenshot-caption">Suggested file: <code>ProductPhotos/friendly-fire/affinity-map-board.png</code></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════════════ TRIAGE DRAWER ═════════════════ -->
+<section>
+  <div class="container">
+    <span class="section-tag">Feature Spotlight</span>
+    <h2>Triage <span class="accent">drawer</span></h2>
+
+    <div class="spotlight reverse">
+      <div class="spotlight-text">
+        <h3>Frosted-glass <span class="accent-c">detail</span> without losing the board</h3>
+        <p>Admins open any note in a side drawer to read the full feedback, set status, and write a resolution note — without navigating away from the Affinity Map.</p>
+        <ul class="feature-list">
+          <li>Full feedback text + AI headline</li>
+          <li>Status: Pending, Addressed, or Declined</li>
+          <li>Resolution notes for team context</li>
+          <li>Board remains visible behind the drawer</li>
+        </ul>
+      </div>
+      <div class="screenshot-frame">
+        <div class="photo-placeholder">
+          <span class="ph-label">Photo needed</span>
+          <span class="ph-title">Detail / triage drawer open</span>
+          <span class="ph-hint">Screenshot with the frosted-glass side drawer open over the Affinity Map. Show status controls and a resolution note field filled in.</span>
+        </div>
+        <div class="screenshot-caption">Suggested file: <code>ProductPhotos/friendly-fire/triage-drawer.png</code></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════════════ Q&A ASSISTANT ═════════════════ -->
+<section>
+  <div class="container">
+    <span class="section-tag">Feature Spotlight</span>
+    <h2>Q&amp;A <span class="accent">assistant</span></h2>
+
+    <div class="spotlight">
+      <div class="spotlight-text">
+        <h3>Ask while you still see the <span class="accent-a">map</span></h3>
+        <p>The assistant sits alongside the board so admins can ask questions without leaving triage context. Answers are grounded in retrieved feedback for that project only — and if the data doesn't support an answer, it says so.</p>
+        <ul class="feature-list">
+          <li>Plain-English questions about project feedback</li>
+          <li>Pinecone retrieves the 8 most relevant entries</li>
+          <li>Gemini answers using only those entries</li>
+          <li>Project-scoped vectors prevent cross-product bleed</li>
+        </ul>
+      </div>
+      <div class="screenshot-frame">
+        <div class="photo-placeholder">
+          <span class="ph-label">Photo needed</span>
+          <span class="ph-title">Assistant answering a question</span>
+          <span class="ph-hint">Capture the Q&amp;A panel next to (or over) the board with a sample question like “What are the top complaints?” and a grounded answer visible.</span>
+        </div>
+        <div class="screenshot-caption">Suggested file: <code>ProductPhotos/friendly-fire/qa-assistant.png</code></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════════════ PUBLIC FORM + PROJECTS ═════════════════ -->
+<section>
+  <div class="container">
+    <span class="section-tag">Feature Spotlight</span>
+    <h2>Intake &amp; <span class="accent">projects</span></h2>
+    <p class="section-intro">Public submission on one side, multi-project admin control on the other.</p>
+
+    <div class="image-grid">
+      <div class="image-tile">
+        <div class="screenshot-frame">
+          <div class="photo-placeholder">
+            <span class="ph-label">Photo needed</span>
+            <span class="ph-title">Public feedback form</span>
+            <span class="ph-hint">Clean shot of the public submit form — ideally mid-fill with a realistic feedback sample.</span>
+          </div>
+          <div class="screenshot-caption">Suggested: <code>public-feedback-form.png</code></div>
+        </div>
+        <div class="label">Public form where users submit raw feedback</div>
+      </div>
+      <div class="image-tile">
+        <div class="screenshot-frame">
+          <div class="photo-placeholder">
+            <span class="ph-label">Photo needed</span>
+            <span class="ph-title">Project switcher / list</span>
+            <span class="ph-hint">Admin UI showing multiple projects — create / switch / delete — to prove multi-project isolation.</span>
+          </div>
+          <div class="screenshot-caption">Suggested: <code>project-switcher.png</code></div>
+        </div>
+        <div class="label">Multi-project create, switch, and delete</div>
+      </div>
+      <div class="image-tile">
+        <div class="screenshot-frame">
+          <div class="photo-placeholder">
+            <span class="ph-label">Photo needed</span>
+            <span class="ph-title">Login / protected admin</span>
+            <span class="ph-hint">Optional: login screen or a locked dashboard moment that signals cookie-based session auth.</span>
+          </div>
+          <div class="screenshot-caption">Suggested: <code>admin-login.png</code></div>
+        </div>
+        <div class="label">Protected admin area with session cookies</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════════════ HOW IT WORKS ═════════════════ -->
+<section>
+  <div class="container">
+    <span class="section-tag">How It Works</span>
+    <h2>Two paths, one <span class="accent">pipeline</span></h2>
+    <p class="section-intro">Every submission is written to a relational store and a vector store. Questions take the retrieval path back through Gemini.</p>
+
+    <h3 style="font-size: 15px; margin-bottom: 14px; color: var(--ff-cream);">User submits feedback</h3>
+    <div class="flow-rail">
+      <div class="flow-node">
+        <span class="arrow">→</span>
+        <p>Gemini returns structured JSON (category, sentiment, summary)</p>
+      </div>
+      <div class="flow-node">
+        <span class="arrow">→</span>
+        <p>Saved to the database (Prisma + Turso)</p>
+      </div>
+      <div class="flow-node">
+        <span class="arrow">→</span>
+        <p>Embedded and stored in Pinecone, tagged by project</p>
+      </div>
+    </div>
+
+    <h3 style="font-size: 15px; margin-bottom: 14px; color: var(--ff-cream);">Admin asks a question</h3>
+    <div class="flow-rail">
+      <div class="flow-node">
+        <span class="arrow">→</span>
+        <p>Question is embedded</p>
+      </div>
+      <div class="flow-node">
+        <span class="arrow">→</span>
+        <p>Pinecone finds the 8 most relevant entries in that project</p>
+      </div>
+      <div class="flow-node">
+        <span class="arrow">→</span>
+        <p>Gemini writes an answer using only those entries</p>
+      </div>
+    </div>
+
+    <!-- PHOTO: Architecture / flow diagram -->
+    <div class="screenshot-frame" style="margin-top: 8px;">
+      <div class="photo-placeholder">
+        <span class="ph-label">Diagram needed</span>
+        <span class="ph-title">Architecture / data-flow diagram</span>
+        <span class="ph-hint">Simple system diagram: Form → Gemini classify → Prisma/Turso + Pinecone → Affinity Map / Q&amp;A. Can be a clean export from FigJam, Excalidraw, or a flowchart HTML like the other AI Builds.</span>
+      </div>
+      <div class="screenshot-caption">Suggested file: <code>ProductPhotos/friendly-fire/architecture-flow.png</code> (or <code>ff-flowchart.html</code>)</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════════════ TECH STACK ═════════════════ -->
+<section>
+  <div class="container">
+    <span class="section-tag">Technology Stack</span>
+    <h2>Technical <span class="accent">implementation</span></h2>
+
+    <div class="tech-bar">
+      <div class="tech-item">
+        <span class="tech-label">Frontend</span>
+        <div class="tech-name">Next.js 16 · React 19</div>
+        <div class="tech-desc">App Router, TypeScript, Tailwind CSS 4, shadcn/ui</div>
+      </div>
+      <div class="tech-item">
+        <span class="tech-label">Forms</span>
+        <div class="tech-name">React Hook Form · Zod</div>
+        <div class="tech-desc">Validated public submission and admin forms</div>
+      </div>
+      <div class="tech-item">
+        <span class="tech-label">AI</span>
+        <div class="tech-name">Google Gemini 2.5 Flash</div>
+        <div class="tech-desc">Classification + answers; Gemini embeddings (768-dim)</div>
+      </div>
+      <div class="tech-item">
+        <span class="tech-label">Vector Search</span>
+        <div class="tech-name">Pinecone</div>
+        <div class="tech-desc">Project-tagged vectors for grounded RAG retrieval</div>
+      </div>
+      <div class="tech-item">
+        <span class="tech-label">Database</span>
+        <div class="tech-name">Prisma · LibSQL / Turso</div>
+        <div class="tech-desc">SQLite locally, Turso in production — one schema</div>
+      </div>
+      <div class="tech-item">
+        <span class="tech-label">Auth &amp; Host</span>
+        <div class="tech-name">Cookie sessions · Netlify</div>
+        <div class="tech-desc">Custom sessions with Next.js middleware</div>
+      </div>
+    </div>
+
+    <table class="arch-table">
+      <thead>
+        <tr>
+          <th>Area</th>
+          <th>Tools</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Frontend</td>
+          <td>Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, shadcn/ui</td>
+        </tr>
+        <tr>
+          <td>Forms &amp; validation</td>
+          <td>React Hook Form, Zod</td>
+        </tr>
+        <tr>
+          <td>AI</td>
+          <td>Google Gemini 2.5 Flash (classification + answers), Gemini embeddings (768-dimension)</td>
+        </tr>
+        <tr>
+          <td>Vector search</td>
+          <td>Pinecone</td>
+        </tr>
+        <tr>
+          <td>Database</td>
+          <td>Prisma ORM with LibSQL: SQLite locally, Turso in production</td>
+        </tr>
+        <tr>
+          <td>Auth</td>
+          <td>Custom cookie-based sessions with Next.js middleware</td>
+        </tr>
+        <tr>
+          <td>Hosting</td>
+          <td>Netlify</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ═════════════════ TECHNICAL HIGHLIGHTS ═════════════════ -->
+<section>
+  <div class="container">
+    <span class="section-tag">Technical Highlights</span>
+    <h2>Engineering <span class="accent">choices</span> that matter</h2>
+
+    <div class="card-grid">
+      <div class="card">
+        <div class="icon ember">2×</div>
+        <h4>Two stores per submission</h4>
+        <p>Each entry goes to a relational database (dashboard + status) and a vector database (meaning-based search).</p>
+      </div>
+      <div class="card">
+        <div class="icon amber">{ }</div>
+        <h4>Reliable AI output</h4>
+        <p>Gemini must return JSON that matches a fixed format with a fixed category list — no fragile text parsing.</p>
+      </div>
+      <div class="card">
+        <div class="icon mint">◎</div>
+        <h4>Grounded answers</h4>
+        <p>The assistant only answers from retrieved feedback. If the data doesn't support an answer, it says so.</p>
+      </div>
+      <div class="card">
+        <div class="icon red">⌀</div>
+        <h4>Project isolation</h4>
+        <p>Every vector is tagged with its project ID, so one product's feedback never shows up in another's answers.</p>
+      </div>
+      <div class="card">
+        <div class="icon ember">⚠</div>
+        <h4>Graceful degradation</h4>
+        <p>If Pinecone is unavailable, feedback is still saved — the user never sees an error.</p>
+      </div>
+      <div class="card">
+        <div class="icon amber">⇄</div>
+        <h4>One schema, two envs</h4>
+        <p>The same Prisma schema runs on a local SQLite file and on hosted Turso.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════════════ DESIGN DECISIONS ═════════════════ -->
+<section>
+  <div class="container">
+    <span class="section-tag">Design Decisions</span>
+    <h2>Why it feels like a <span class="accent">workshop</span>, not a CRM</h2>
+
+    <div class="card-grid">
+      <div class="card">
+        <h4>Affinity Map instead of a table</h4>
+        <p>Sticky-note affinity mapping from UX research makes triage visual and familiar to product teams.</p>
+      </div>
+      <div class="card">
+        <h4>Sentiment as color</h4>
+        <p>Read the mood of a category before reading a single note — red, green, and white do the scanning work.</p>
+      </div>
+      <div class="card">
+        <h4>Frosted-glass detail drawer</h4>
+        <p>Dig into one item without losing sight of the board behind it.</p>
+      </div>
+      <div class="card">
+        <h4>Assistant alongside the board</h4>
+        <p>Ask questions while still looking at the map — context stays continuous.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════════════ WHAT'S NEXT ═════════════════ -->
+<section>
+  <div class="container">
+    <span class="section-tag">What's Next</span>
+    <h2>What I'd build <span class="accent">next</span></h2>
+
+    <div class="roadmap-grid">
+      <div class="roadmap-card">
+        <h4>Near-term polish</h4>
+        <span class="timeline planned">Planned</span>
+        <ul>
+          <li>Show which feedback entries the assistant used for each answer (the API already returns them)</li>
+          <li>Remove a note's vector when that single note is deleted, not only when its project is deleted</li>
+          <li>Collect project descriptions in the create-project form</li>
+        </ul>
+      </div>
+      <div class="roadmap-card">
+        <h4>Platform growth</h4>
+        <span class="timeline planned">Planned</span>
+        <ul>
+          <li>Per-user admin accounts instead of one shared login</li>
+          <li>Automated tests for the AI pipeline and API routes</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════════════ MY ROLE ═════════════════ -->
+<section>
+  <div class="container">
+    <span class="section-tag">My Role</span>
+    <h2>How I <span class="accent">shipped</span> it</h2>
+    <div class="role-box">
+      <p>Solo project. I designed, built, and deployed the full stack — including the AI classification pipeline, Pinecone RAG layer, Affinity Map admin dashboard, and protected multi-project workflows.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════════════ CONCLUSION ═════════════════ -->
+<section>
+  <div class="container">
+    <span class="section-tag">Summary</span>
+    <h2><span class="accent">Conclusion</span></h2>
+    <p>Friendly Fire shows how a dual-store AI pipeline — relational data for triage, vectors for meaning — can turn unstructured product feedback into something a team can act on immediately. Classification at intake, a visual Affinity Map, and grounded natural-language Q&amp;A close the loop from raw comment to decision.</p>
+    <p>Built end-to-end with Next.js, Gemini, Pinecone, Prisma/Turso, and Netlify, the project demonstrates full-stack AI product engineering: reliable structured model output, project-scoped retrieval, graceful degradation, and UX decisions borrowed from real research practice.</p>
+
+    <div class="check-row">
+      <div class="check-item"><span class="check-icon">✓</span> AI Classification Pipeline</div>
+      <div class="check-item"><span class="check-icon">✓</span> Sentiment Affinity Map</div>
+      <div class="check-item"><span class="check-icon">✓</span> Grounded RAG Q&amp;A</div>
+      <div class="check-item"><span class="check-icon">✓</span> Dual-Store Architecture</div>
+      <div class="check-item"><span class="check-icon">✓</span> Multi-Project Isolation</div>
+      <div class="check-item"><span class="check-icon">✓</span> Protected Admin Area</div>
+    </div>
+
+    <div class="cta-row" style="margin-top: 40px; justify-content: flex-start;">
+      <a href="#" class="cta-btn">Live Demo</a>
+      <a href="#" class="cta-btn ghost">GitHub</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p>Friendly Fire · AI-Powered Product Feedback · White Paper 2026</p>
+  </div>
+</footer>
+
+</body>
+</html>

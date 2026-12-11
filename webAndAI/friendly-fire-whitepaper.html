@@ -453,6 +453,65 @@
     line-height: 1.5;
   }
 
+  .lightbox-trigger {
+    background: none;
+    border: 0;
+    padding: 0;
+    width: 100%;
+    cursor: zoom-in;
+  }
+
+  .lightbox-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(10, 10, 10, 0.85);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+  }
+
+  .lightbox-overlay.open {
+    display: flex;
+  }
+
+  .lightbox-content {
+    max-width: min(1200px, 92vw);
+    max-height: 90vh;
+    position: relative;
+  }
+
+  .lightbox-image {
+    width: 100%;
+    max-height: 90vh;
+    object-fit: contain;
+    border-radius: 14px;
+    box-shadow: 0 0 40px rgba(0, 0, 0, 0.55);
+  }
+
+  .lightbox-close {
+    position: absolute;
+    top: -14px;
+    right: -14px;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid rgba(242,238,232,0.2);
+    background: rgba(30, 30, 30, 0.9);
+    color: var(--ff-cream);
+    font-size: 18px;
+    cursor: pointer;
+  }
+
+  .flow-embed {
+    width: 100%;
+    height: 720px;
+    border: 0;
+    border-radius: 14px;
+    background: #12141A;
+    box-shadow: 0 0 25px rgba(255, 107, 53, 0.08);
+  }
+
   .image-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -671,6 +730,88 @@
     flex-shrink: 0;
   }
 
+  .user-flow {
+    display: grid;
+    gap: 28px;
+    margin-top: 28px;
+  }
+
+  .user-flow-step {
+    display: grid;
+    grid-template-columns: 64px 1fr;
+    gap: 20px;
+    align-items: start;
+  }
+
+  .user-flow-step .step-meta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding-top: 8px;
+  }
+
+  .user-flow-step .step-num {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-family: 'Space Mono', monospace;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ff-dark);
+    background: var(--ff-ember);
+    box-shadow: var(--glow-ember);
+  }
+
+  .user-flow-step .step-line {
+    width: 2px;
+    flex: 1;
+    min-height: 40px;
+    background: linear-gradient(180deg, rgba(255,107,53,0.55), rgba(255,107,53,0.05));
+  }
+
+  .user-flow-step:last-child .step-line { display: none; }
+
+  .user-flow-step .step-body h3 {
+    font-size: 16px;
+    margin-bottom: 6px;
+  }
+
+  .user-flow-step .step-body p {
+    font-size: 14px;
+    color: rgba(242,238,232,0.55);
+    margin-bottom: 14px;
+  }
+
+  .user-flow-step .step-role {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--ff-amber);
+    margin-bottom: 8px;
+    display: block;
+  }
+
+  @media (max-width: 640px) {
+    .user-flow-step {
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    .user-flow-step .step-meta {
+      flex-direction: row;
+      align-items: center;
+    }
+    .user-flow-step .step-line {
+      width: 40px;
+      height: 2px;
+      min-height: 0;
+      background: linear-gradient(90deg, rgba(255,107,53,0.55), rgba(255,107,53,0.05));
+    }
+  }
+
   footer {
     padding: 40px 0;
     text-align: center;
@@ -704,8 +845,9 @@
       <span class="tag-pill">Netlify</span>
     </div>
     <div class="cta-row">
-      <a href="#" class="cta-btn" aria-label="Live demo link — add URL">Live Demo</a>
-      <a href="#" class="cta-btn ghost" aria-label="GitHub link — add URL">GitHub</a>
+      <a href="https://friendly-fire-v2.vercel.app/" class="cta-btn" target="_blank" rel="noopener noreferrer">User Demo</a>
+      <a href="https://friendly-fire-v2.vercel.app/admin" class="cta-btn" target="_blank" rel="noopener noreferrer">Admin Demo</a>
+      <a href="https://github.com/El-Pollo-Loco22/Friendly-FireV2" class="cta-btn ghost" target="_blank" rel="noopener noreferrer">GitHub</a>
     </div>
   </div>
 </section>
@@ -744,12 +886,10 @@
     <div class="image-grid">
       <div class="image-tile" style="grid-column: 1 / -1;">
         <div class="screenshot-frame">
-          <div class="photo-placeholder">
-            <span class="ph-label">Photo needed</span>
-            <span class="ph-title">Affinity Map dashboard (hero shot)</span>
-            <span class="ph-hint">Full-bleed screenshot of the admin Affinity Map with sticky notes clustered by category. Best as a wide desktop capture showing red / white / green sentiment colors at a glance.</span>
-          </div>
-          <div class="screenshot-caption">Suggested file: <code>ProductPhotos/friendly-fire/affinity-map-hero.png</code></div>
+          <button type="button" class="lightbox-trigger" data-full="ProductPhotos/friendly-fire/affinity-map-hero.png" aria-label="Expand Affinity Map dashboard screenshot">
+            <img src="ProductPhotos/friendly-fire/affinity-map-hero.png" alt="Friendly Fire Affinity Map for D&amp;D Arcivist with Bug and New Feature columns">
+          </button>
+          <div class="screenshot-caption">Admin Affinity Map — AI-clustered Bug and New Feature columns with sentiment scores and Pending status.</div>
         </div>
       </div>
     </div>
@@ -884,12 +1024,10 @@
         </ul>
       </div>
       <div class="screenshot-frame">
-        <div class="photo-placeholder">
-          <span class="ph-label">Photo needed</span>
-          <span class="ph-title">Affinity Map board</span>
-          <span class="ph-hint">Desktop screenshot of the sticky-note board with at least 2–3 categories filled. Emphasize color-coded sentiment so the “mood at a glance” idea is obvious.</span>
-        </div>
-        <div class="screenshot-caption">Suggested file: <code>ProductPhotos/friendly-fire/affinity-map-board.png</code></div>
+        <button type="button" class="lightbox-trigger" data-full="ProductPhotos/friendly-fire/affinity-map-board.png" aria-label="Expand Affinity Map board screenshot">
+          <img src="ProductPhotos/friendly-fire/affinity-map-board.png" alt="Affinity Map board for Restaurant Rex with Performance and Bug columns">
+        </button>
+        <div class="screenshot-caption">Sticky-note board for Restaurant Rex — Performance and Bug clusters with low sentiment scores standing out immediately.</div>
       </div>
     </div>
   </div>
@@ -913,12 +1051,10 @@
         </ul>
       </div>
       <div class="screenshot-frame">
-        <div class="photo-placeholder">
-          <span class="ph-label">Photo needed</span>
-          <span class="ph-title">Detail / triage drawer open</span>
-          <span class="ph-hint">Screenshot with the frosted-glass side drawer open over the Affinity Map. Show status controls and a resolution note field filled in.</span>
-        </div>
-        <div class="screenshot-caption">Suggested file: <code>ProductPhotos/friendly-fire/triage-drawer.png</code></div>
+        <button type="button" class="lightbox-trigger" data-full="ProductPhotos/friendly-fire/triage-drawer.png" aria-label="Expand triage drawer screenshot">
+          <img src="ProductPhotos/friendly-fire/triage-drawer.png" alt="Feedback details drawer with status controls and resolution note">
+        </button>
+        <div class="screenshot-caption">Triage drawer: Pending / Addressed / Declined plus a resolution note without leaving the board.</div>
       </div>
     </div>
   </div>
@@ -942,12 +1078,10 @@
         </ul>
       </div>
       <div class="screenshot-frame">
-        <div class="photo-placeholder">
-          <span class="ph-label">Photo needed</span>
-          <span class="ph-title">Assistant answering a question</span>
-          <span class="ph-hint">Capture the Q&amp;A panel next to (or over) the board with a sample question like “What are the top complaints?” and a grounded answer visible.</span>
-        </div>
-        <div class="screenshot-caption">Suggested file: <code>ProductPhotos/friendly-fire/qa-assistant.png</code></div>
+        <button type="button" class="lightbox-trigger" data-full="ProductPhotos/friendly-fire/qa-assistant.png" aria-label="Expand Q&A assistant screenshot">
+          <img src="ProductPhotos/friendly-fire/qa-assistant.png" alt="NLQ assistant answering a question beside the Affinity Map">
+        </button>
+        <div class="screenshot-caption">NLQ Assistant beside the map — ask in plain English while triage context stays visible.</div>
       </div>
     </div>
   </div>
@@ -963,36 +1097,100 @@
     <div class="image-grid">
       <div class="image-tile">
         <div class="screenshot-frame">
-          <div class="photo-placeholder">
-            <span class="ph-label">Photo needed</span>
-            <span class="ph-title">Public feedback form</span>
-            <span class="ph-hint">Clean shot of the public submit form — ideally mid-fill with a realistic feedback sample.</span>
-          </div>
-          <div class="screenshot-caption">Suggested: <code>public-feedback-form.png</code></div>
+          <button type="button" class="lightbox-trigger" data-full="ProductPhotos/friendly-fire/public-feedback-form.png" aria-label="Expand public feedback form screenshot">
+            <img src="ProductPhotos/friendly-fire/public-feedback-form.png" alt="Public Friendly Fire feedback submission form">
+          </button>
         </div>
-        <div class="label">Public form where users submit raw feedback</div>
+        <div class="label">Public form — project, name, and free-text feedback</div>
       </div>
       <div class="image-tile">
         <div class="screenshot-frame">
-          <div class="photo-placeholder">
-            <span class="ph-label">Photo needed</span>
-            <span class="ph-title">Project switcher / list</span>
-            <span class="ph-hint">Admin UI showing multiple projects — create / switch / delete — to prove multi-project isolation.</span>
-          </div>
-          <div class="screenshot-caption">Suggested: <code>project-switcher.png</code></div>
+          <button type="button" class="lightbox-trigger" data-full="ProductPhotos/friendly-fire/feedback-success.png" aria-label="Expand feedback success screenshot">
+            <img src="ProductPhotos/friendly-fire/feedback-success.png" alt="Thank you confirmation after feedback is submitted and categorized">
+          </button>
+        </div>
+        <div class="label">Success state — categorized and added to the library</div>
+      </div>
+      <div class="image-tile">
+        <div class="screenshot-frame">
+          <button type="button" class="lightbox-trigger" data-full="ProductPhotos/friendly-fire/project-switcher.png" aria-label="Expand project switcher screenshot">
+            <img src="ProductPhotos/friendly-fire/project-switcher.png" alt="Admin sidebar with multiple projects">
+          </button>
         </div>
         <div class="label">Multi-project create, switch, and delete</div>
       </div>
       <div class="image-tile">
         <div class="screenshot-frame">
-          <div class="photo-placeholder">
-            <span class="ph-label">Photo needed</span>
-            <span class="ph-title">Login / protected admin</span>
-            <span class="ph-hint">Optional: login screen or a locked dashboard moment that signals cookie-based session auth.</span>
-          </div>
-          <div class="screenshot-caption">Suggested: <code>admin-login.png</code></div>
+          <button type="button" class="lightbox-trigger" data-full="ProductPhotos/friendly-fire/admin-login.png" aria-label="Expand admin login screenshot">
+            <img src="ProductPhotos/friendly-fire/admin-login.png" alt="Friendly Fire admin login screen">
+          </button>
         </div>
         <div class="label">Protected admin area with session cookies</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════════════ USER FLOW ═════════════════ -->
+<section>
+  <div class="container">
+    <span class="section-tag">User Flow</span>
+    <h2>From submit to <span class="accent">board</span></h2>
+    <p class="section-intro">One loop for submitters and admins: capture raw feedback, confirm AI intake, then triage it on the Affinity Map.</p>
+
+    <div class="user-flow">
+      <div class="user-flow-step">
+        <div class="step-meta">
+          <span class="step-num">01</span>
+          <span class="step-line" aria-hidden="true"></span>
+        </div>
+        <div class="step-body">
+          <span class="step-role">Submitter</span>
+          <h3>Write and send feedback</h3>
+          <p>Pick a project, leave a name, and describe the issue in plain language — no categories or scores required.</p>
+          <div class="screenshot-frame">
+            <button type="button" class="lightbox-trigger" data-full="ProductPhotos/friendly-fire/public-feedback-form.png" aria-label="Expand submit feedback form screenshot">
+              <img src="ProductPhotos/friendly-fire/public-feedback-form.png" alt="Submit Feedback form with project, name, and feedback fields">
+            </button>
+            <div class="screenshot-caption">Public Submit Feedback form — project dropdown, name, and free-text note.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="user-flow-step">
+        <div class="step-meta">
+          <span class="step-num">02</span>
+          <span class="step-line" aria-hidden="true"></span>
+        </div>
+        <div class="step-body">
+          <span class="step-role">System</span>
+          <h3>Confirm intake</h3>
+          <p>Gemini classifies the entry on submit. The user sees a clear success state with a path to view it or send another.</p>
+          <div class="screenshot-frame">
+            <button type="button" class="lightbox-trigger" data-full="ProductPhotos/friendly-fire/feedback-success.png" aria-label="Expand feedback success confirmation screenshot">
+              <img src="ProductPhotos/friendly-fire/feedback-success.png" alt="Thank you confirmation that feedback was submitted, categorized, and added">
+            </button>
+            <div class="screenshot-caption">Success toast — feedback submitted, categorized, and added to the library.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="user-flow-step">
+        <div class="step-meta">
+          <span class="step-num">03</span>
+          <span class="step-line" aria-hidden="true"></span>
+        </div>
+        <div class="step-body">
+          <span class="step-role">Admin</span>
+          <h3>Review on the Affinity Map</h3>
+          <p>Switch projects in the sidebar and scan AI-clustered columns — Bug, New Feature, Performance — with sentiment scores ready for triage.</p>
+          <div class="screenshot-frame">
+            <button type="button" class="lightbox-trigger" data-full="ProductPhotos/friendly-fire/affinity-map-hero.png" aria-label="Expand Affinity Map user flow screenshot">
+              <img src="ProductPhotos/friendly-fire/affinity-map-hero.png" alt="Affinity Map showing Bug and New Feature feedback clusters">
+            </button>
+            <div class="screenshot-caption">Affinity Map — sticky notes grouped by category with Pending status and sentiment badges.</div>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -1037,15 +1235,7 @@
       </div>
     </div>
 
-    <!-- PHOTO: Architecture / flow diagram -->
-    <div class="screenshot-frame" style="margin-top: 8px;">
-      <div class="photo-placeholder">
-        <span class="ph-label">Diagram needed</span>
-        <span class="ph-title">Architecture / data-flow diagram</span>
-        <span class="ph-hint">Simple system diagram: Form → Gemini classify → Prisma/Turso + Pinecone → Affinity Map / Q&amp;A. Can be a clean export from FigJam, Excalidraw, or a flowchart HTML like the other AI Builds.</span>
-      </div>
-      <div class="screenshot-caption">Suggested file: <code>ProductPhotos/friendly-fire/architecture-flow.png</code> (or <code>ff-flowchart.html</code>)</div>
-    </div>
+    <iframe class="flow-embed" src="ProductPhotos/friendly-fire/ff-flowchart.html" title="Friendly Fire architecture flowchart" style="margin-top: 8px;"></iframe>
   </div>
 </section>
 
@@ -1254,8 +1444,9 @@
     </div>
 
     <div class="cta-row" style="margin-top: 40px; justify-content: flex-start;">
-      <a href="#" class="cta-btn">Live Demo</a>
-      <a href="#" class="cta-btn ghost">GitHub</a>
+      <a href="https://friendly-fire-v2.vercel.app/" class="cta-btn" target="_blank" rel="noopener noreferrer">User Demo</a>
+      <a href="https://friendly-fire-v2.vercel.app/admin" class="cta-btn" target="_blank" rel="noopener noreferrer">Admin Demo</a>
+      <a href="https://github.com/El-Pollo-Loco22/Friendly-FireV2" class="cta-btn ghost" target="_blank" rel="noopener noreferrer">GitHub</a>
     </div>
   </div>
 </section>
@@ -1265,6 +1456,50 @@
     <p>Friendly Fire · AI-Powered Product Feedback · White Paper 2026</p>
   </div>
 </footer>
+
+<div class="lightbox-overlay" id="lightbox-overlay" aria-hidden="true">
+  <div class="lightbox-content" role="dialog" aria-modal="true" aria-label="Expanded image">
+    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close image">×</button>
+    <img class="lightbox-image" id="lightbox-image" src="" alt="">
+  </div>
+</div>
+
+<script>
+  const lightboxOverlay = document.getElementById('lightbox-overlay');
+  const lightboxImage = document.getElementById('lightbox-image');
+  const lightboxClose = document.getElementById('lightbox-close');
+  const lightboxTriggers = document.querySelectorAll('.lightbox-trigger');
+
+  function openLightbox(src, alt) {
+    lightboxImage.src = src;
+    lightboxImage.alt = alt || '';
+    lightboxOverlay.classList.add('open');
+    lightboxOverlay.setAttribute('aria-hidden', 'false');
+  }
+
+  function closeLightbox() {
+    lightboxOverlay.classList.remove('open');
+    lightboxOverlay.setAttribute('aria-hidden', 'true');
+    lightboxImage.src = '';
+    lightboxImage.alt = '';
+  }
+
+  lightboxTriggers.forEach((trigger) => {
+    trigger.addEventListener('click', () => {
+      const img = trigger.querySelector('img');
+      const fullSrc = trigger.getAttribute('data-full') || (img ? img.src : '');
+      openLightbox(fullSrc, img ? img.alt : '');
+    });
+  });
+
+  lightboxClose.addEventListener('click', closeLightbox);
+  lightboxOverlay.addEventListener('click', (event) => {
+    if (event.target === lightboxOverlay) closeLightbox();
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') closeLightbox();
+  });
+</script>
 
 </body>
 </html>

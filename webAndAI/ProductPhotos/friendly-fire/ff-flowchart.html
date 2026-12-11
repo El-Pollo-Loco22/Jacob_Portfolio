@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Friendly Fire — Architecture Flow</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Outfit:wght@300;400;500;600;700&display=swap');
+
+  :root {
+    --ff-cream: #F2EEE8;
+    --ff-dark: #12141A;
+    --ff-ember: #FF6B35;
+    --ff-amber: #FFB347;
+    --ff-mint: #2A9D8F;
+    --ff-red: #E85D4C;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--ff-dark);
+    color: var(--ff-cream);
+    font-family: 'Outfit', sans-serif;
+    min-height: 100vh;
+  }
+
+  .flow-container {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 48px 24px 64px;
+  }
+
+  .flow-header {
+    text-align: center;
+    margin-bottom: 48px;
+  }
+
+  .flow-header .tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--ff-ember);
+    margin-bottom: 12px;
+    display: block;
+  }
+
+  .flow-header h1 {
+    font-family: 'Space Mono', monospace;
+    font-size: clamp(22px, 4vw, 32px);
+    font-weight: 700;
+  }
+
+  .flow-header h1 span {
+    color: var(--ff-ember);
+    text-shadow: 0 0 20px rgba(255, 107, 53, 0.35);
+  }
+
+  .flow-header .subtitle {
+    font-size: 14px;
+    color: rgba(242,238,232,0.5);
+    margin-top: 10px;
+    font-weight: 300;
+  }
+
+  .path-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(242,238,232,0.35);
+    margin: 28px 0 12px;
+  }
+
+  .flow-spine {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .flow-step {
+    display: flex;
+    gap: 18px;
+    align-items: flex-start;
+    padding: 18px 16px;
+    border-radius: 14px;
+    background: rgba(255,255,255,0.02);
+    border: 1px solid rgba(242,238,232,0.06);
+  }
+
+  .node-marker {
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Space Mono', monospace;
+    font-weight: 700;
+    font-size: 14px;
+  }
+
+  .node-marker.ember { background: rgba(255,107,53,0.12); border: 1px solid rgba(255,107,53,0.45); color: var(--ff-ember); }
+  .node-marker.amber { background: rgba(255,179,71,0.12); border: 1px solid rgba(255,179,71,0.45); color: var(--ff-amber); }
+  .node-marker.mint  { background: rgba(42,157,143,0.12); border: 1px solid rgba(42,157,143,0.45); color: var(--ff-mint); }
+  .node-marker.red   { background: rgba(232,93,76,0.12); border: 1px solid rgba(232,93,76,0.45); color: var(--ff-red); }
+
+  .node-content h3 {
+    font-family: 'Space Mono', monospace;
+    font-size: 14px;
+    margin-bottom: 6px;
+  }
+
+  .node-content p {
+    font-size: 13px;
+    color: rgba(242,238,232,0.6);
+    line-height: 1.5;
+    font-weight: 300;
+  }
+
+  .tech-tag {
+    display: inline-block;
+    margin-top: 8px;
+    margin-right: 6px;
+    padding: 3px 8px;
+    border-radius: 999px;
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.5px;
+    background: rgba(255,107,53,0.08);
+    color: var(--ff-ember);
+    border: 1px solid rgba(255,107,53,0.15);
+  }
+</style>
+</head>
+<body>
+<div class="flow-container">
+  <div class="flow-header">
+    <span class="tag">System Pipeline</span>
+    <h1>How <span>Friendly Fire</span> Works</h1>
+    <p class="subtitle">Dual-store feedback: classify once, triage visually, ask with RAG</p>
+  </div>
+
+  <div class="path-label">Submission path</div>
+  <div class="flow-spine">
+    <div class="flow-step">
+      <div class="node-marker ember">01</div>
+      <div class="node-content">
+        <h3>Public form</h3>
+        <p>Users submit raw feedback for a chosen project — no sorting required on their end.</p>
+        <span class="tech-tag">Next.js</span>
+      </div>
+    </div>
+    <div class="flow-step">
+      <div class="node-marker amber">02</div>
+      <div class="node-content">
+        <h3>Gemini classify</h3>
+        <p>Model returns structured JSON: category, sentiment (1–5), and a short headline.</p>
+        <span class="tech-tag">Google Gemini</span>
+      </div>
+    </div>
+    <div class="flow-step">
+      <div class="node-marker mint">03</div>
+      <div class="node-content">
+        <h3>Dual write</h3>
+        <p>Saved to Prisma/Turso for triage, and embedded into Pinecone tagged by project.</p>
+        <span class="tech-tag">Turso</span>
+        <span class="tech-tag">Pinecone</span>
+      </div>
+    </div>
+    <div class="flow-step">
+      <div class="node-marker ember">04</div>
+      <div class="node-content">
+        <h3>Affinity Map</h3>
+        <p>Admins see sticky-note clusters by category, color-coded by sentiment.</p>
+        <span class="tech-tag">Admin UI</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="path-label">Q&amp;A path</div>
+  <div class="flow-spine">
+    <div class="flow-step">
+      <div class="node-marker red">05</div>
+      <div class="node-content">
+        <h3>Ask in plain English</h3>
+        <p>Admin question is embedded and scoped to the active project.</p>
+        <span class="tech-tag">NLQ</span>
+      </div>
+    </div>
+    <div class="flow-step">
+      <div class="node-marker mint">06</div>
+      <div class="node-content">
+        <h3>Retrieve + answer</h3>
+        <p>Pinecone returns the top relevant entries; Gemini answers using only that context.</p>
+        <span class="tech-tag">RAG</span>
+        <span class="tech-tag">Gemini</span>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>
